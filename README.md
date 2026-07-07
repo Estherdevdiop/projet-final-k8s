@@ -49,12 +49,11 @@ kubectl apply -f k8s/
 
 Fichiers appliqués (ordre logique) :
 1. `00-namespace.yaml`
-2. `01-configmap.yaml`
-3. `02-backend-deployment.yaml`
-4. `03-backend-service.yaml`
-5. `04-frontend-deployment.yaml`
-6. `05-frontend-service.yaml`
-
+2. `01-backend-deployment.yaml`
+3. `02-backend-service.yaml`
+4. `03-frontend-deployment.yaml`
+5. `04-frontend-service.yaml`
+6. `05-configmap.yaml`
 Vérifier que tout est démarré :
 
 ```bash
@@ -96,10 +95,9 @@ projet-final/
 │   └── frontend/   (Express : sert la page HTML + /api/backend-hello + /health)
 ├── k8s/
 │   ├── 00-namespace.yaml
-│   ├── 01-configmap.yaml
-│   ├── 02-backend-deployment.yaml
-│   ├── 03-backend-service.yaml
-│   ├── 04-frontend-deployment.yaml
-│   └── 05-frontend-service.yaml
-└── README.md
+│   ├── 01-backend-deployment.yaml
+│   ├── 02-backend-service.yaml
+│   ├── 03-frontend-deployment.yaml
+│   ├── 04-frontend-service.yaml
+│   └── 05-configmap.yaml
 
