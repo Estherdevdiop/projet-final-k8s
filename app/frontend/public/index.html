@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Projet Final - Kubernetes</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; text-align: center; }
+    #result { margin-top: 20px; padding: 20px; background: #f0f4f8; border-radius: 8px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Frontend - Projet Final</h1>
+  <p>Cette page appelle le backend.</p>
+  <button onclick="callBackend()">Appeler le backend</button>
+  <div id="result">En attente d'appel...</div>
+
+  <script>
+    async function callBackend() {
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = 'Chargement...';
+      try {
+        const response = await fetch('/api/backend-hello');
+        const data = await response.json();
+        resultDiv.innerHTML = `
+          <strong>Message :</strong> ${data.message}<br/>
+          <strong>Pod backend :</strong> ${data.hostname}<br/>
+          <strong>Timestamp :</strong> ${data.timestamp}
+        `;
+      } catch (err) {
+        resultDiv.textContent = 'Erreur : ' + err.message;
+      }
+    }
+    window.onload = callBackend;
+  </script>
+</body>
+</html>
