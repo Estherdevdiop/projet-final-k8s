@@ -2,19 +2,21 @@
 
 ## 1. Architecture
 
+```
 Navigateur
-│  http://<IP_NOEUD>:30080
-▼
+   │  http://<IP_NOEUD>:30080
+   ▼
 [ Service frontend-service (NodePort 30080) ]
-│
-▼
+   │
+   ▼
 [ Deployment frontend-deployment (2 pods, Node.js/Express) ]
-│  appel serveur → http://backend-service (Service ClusterIP)
-▼
+   │  appel serveur → http://backend-service (Service ClusterIP)
+   ▼
 [ Service backend-service (ClusterIP, port 80 → 3000) ]
-│
-▼
+   │
+   ▼
 [ Deployment backend-deployment (2 pods, Node.js/Express) ]
+```
 
 - Le **backend** (Node.js/Express) expose :
   - `GET /api/hello` — endpoint métier, renvoie un message JSON + le nom du pod qui répond.
@@ -89,6 +91,7 @@ Puis ouvrir dans un navigateur : `http://<IP_NOEUD>:30080`
 
 ## 6. Structure du dépôt
 
+```
 projet-final/
 ├── app/
 │   ├── backend/    (Express : /api/hello, /api/items, /api/health)
@@ -100,4 +103,5 @@ projet-final/
 │   ├── 03-frontend-deployment.yaml
 │   ├── 04-frontend-service.yaml
 │   └── 05-configmap.yaml
-
+└── README.md
+```
